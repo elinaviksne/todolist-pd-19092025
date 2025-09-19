@@ -22,7 +22,9 @@ function App() {
 
       <ul>
         {taskList.map(task => (
-          <li key={task.id}>{task.task}</li>
+          <li key={task.id}>{task.task}{' '}
+            <button onClick={() => { setTaskList(task.filter(t => t.id !== task.id)) }}>
+              x</button></li>
         ))}
       </ul>
 
