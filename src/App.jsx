@@ -2,8 +2,8 @@ import { useState } from 'react'
 import './App.css'
 
 function App() {
-  const [task, setTask] = useState()
-  const [taskList, setTaskList] = useState()
+  const [task, setTask] = useState('')
+  const [taskList, setTaskList] = useState([])
 
   function createTask(e) {
     e.preventDefault();
@@ -13,8 +13,10 @@ function App() {
     const formJson = Object.fromEntries(formData.entries());
     console.log(formJson);
     setTask(formJson.taskInput)
-
-
+    taskList.push({
+      task: task
+    });
+    console.log(taskList);
   }
 
   return (
@@ -25,7 +27,11 @@ function App() {
 
         <button type='submit'>Add</button>
       </form>
-      <p>{task}</p>
+      <ul>
+        {taskList.map(task => (
+          <li key={task}>{task.task}</li>
+        ))}
+      </ul>
 
     </>
   )
