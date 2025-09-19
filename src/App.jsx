@@ -1,22 +1,32 @@
 import { useState } from 'react'
 import './App.css'
-import { use } from 'react'
 
 function App() {
   const [task, setTask] = useState()
   const [taskList, setTaskList] = useState()
 
-  function createTask() {
-    
+  function createTask(e) {
+    e.preventDefault();
+    const form = e.target;
+    const formData = new FormData(form);
+
+    const formJson = Object.fromEntries(formData.entries());
+    console.log(formJson);
+    setTask(formJson.taskInput)
+
+
   }
 
   return (
     <>
       <h1>Todo List</h1>
-      <input type="text" placeholder='What needs to be done?' 
-      onChange={e => setTask(e.target.value)}/>
+      <form method="post" onSubmit={createTask}>
+        <input type="text" name='taskInput' placeholder='What needs to be done?' />
 
-      <button onClick={createTask}>Add</button>
+        <button type='submit'>Add</button>
+      </form>
+      <p>{task}</p>
+
     </>
   )
 }
